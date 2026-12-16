@@ -1,0 +1,10 @@
+﻿# Raw source datasets (~1.2 GB; several files exceed GitHub's 100 MB limit).
+# Regenerate processed data from the sources listed in README.md.
+data/raw/
+
+# Training / notebook artefacts
+catboost_info/
+notebooks/catboost_info/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/

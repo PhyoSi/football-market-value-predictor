@@ -1,0 +1,31 @@
+{
+  "best_value_rolling_cv_log_rmse": 0.23172319150971893,
+  "best_params": {
+    "num_leaves": 22,
+    "max_depth": -1,
+    "learning_rate": 0.028904716191888682,
+    "min_data_in_leaf": 10,
+    "lambda_l2": 0.11033925552046436,
+    "feature_fraction": 0.9528624823486739,
+    "bagging_fraction": 0.7225642434510531
+  },
+  "n_trials": 24,
+  "folds_train_max_year_valid_year": [
+    [
+      2020,
+      2021
+    ],
+    [
+      2021,
+      2022
+    ],
+    [
+      2022,
+      2023
+    ],
+    [
+      2023,
+      2024
+    ]
+  ]
+}
