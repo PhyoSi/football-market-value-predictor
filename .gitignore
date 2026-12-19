@@ -2,6 +2,11 @@
 # Regenerate processed data from the sources listed in README.md.
 data/raw/
 
+# Web app: generated model artifacts + frontend build/deps (regenerate via src/train_model.py)
+backend/artifacts/
+frontend/node_modules/
+frontend/dist/
+
 # Training / notebook artefacts
 catboost_info/
 notebooks/catboost_info/

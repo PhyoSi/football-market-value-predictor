@@ -41,6 +41,13 @@ football-market-value/
 │   ├── feature_engineering.py                  # shared X/y preparation + clean CSV
 │   ├── tune_model.py                           # Optuna tuning (rolling-origin CV)
 │   └── train_model.py                          # script version of notebook 03
+├── backend/                                    # FastAPI app (player estimator API)
+│   ├── main.py                                 # /health, /api/players, /api/leaderboard, /api/predict
+│   ├── requirements.txt
+│   └── artifacts/                              # generated model files (gitignored)
+├── frontend/                                   # React + Vite app
+│   ├── package.json / vite.config.js           # dev proxy /api -> :8000
+│   └── src/App.jsx                             # search, profile chart, estimator, leaderboard
 ├── reports/
 │   ├── data_cleaning_report.md                 # cleaning log (regenerated each run)
 │   ├── feature_description.md                  # features, sources, encodings
@@ -64,11 +71,24 @@ python src/tune_model.py
 python src/train_model.py
 
 # — or step through notebooks/01 → 02 → 03 in Jupyter/VS Code —
+
+# 4. Web app (FastAPI + React player value estimator)
+python src/train_model.py --save-artifacts backend/artifacts   # export ensemble models + metadata
+pip install -r backend/requirements.txt
+npm --prefix frontend install                                  # once, creates frontend/node_modules
+
+# Run in two terminals from the project root (Windows PowerShell).
+# NOTE: `python`/`uvicorn` are not on PATH on this machine, so call the real
+# interpreter by full path with `-m uvicorn`:
+#   Terminal 1 (API, http://localhost:8000/docs):
+#   & "$env:LOCALAPPDATA\Python\bin\python.exe" -m uvicorn main:app --port 8000 --app-dir backend
+#   Terminal 2 (UI, http://localhost:5173):
+#   npm --prefix frontend run dev
 ```
 
 ## Dataset
 
-`football_player_valuation.csv` — **20,924 rows** (one per player × season × league) · **6,784 players** · 8 seasons · 53 columns. Core columns have 0 missing values; lagged-valuation/height/foot features retain NaN only where genuinely unknown (debutants/unknowns — see cleaning report).
+`football_player_valuation.csv` — **20,924 rows** (one per player × season × league) · **6,784 players** · 8 seasons · 100 columns. Core columns have 0 missing values; lagged-valuation/height/foot/contract features retain NaN only where genuinely unknown (debutants/unknowns/subset-only contract — see cleaning report).
 
 | Feature group | Columns |
 |---|---|
